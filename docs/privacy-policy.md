@@ -39,4 +39,4 @@ Esta política pode ser atualizada; a data no topo indica a versão vigente.
 
 ## 9. Contato
 Projeto BioEduca — Universidade Estadual de Ponta Grossa (UEPG)
-E-mail: **\<PREENCHER: e-mail de contato do projeto\>**
+E-mail: **bioeducaprojeto@gmail.com**
