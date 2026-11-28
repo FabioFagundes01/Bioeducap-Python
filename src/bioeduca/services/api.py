@@ -1,6 +1,7 @@
 """Cliente da API BioEduca (async, com cache em memoria)."""
 from __future__ import annotations
 
+import asyncio
 import re
 from urllib.parse import quote
 
@@ -38,10 +39,15 @@ class BioEducaApi:
         await self._client.aclose()
 
     async def _get(self, path: str, **params) -> dict:
-        try:
-            r = await self._client.get(path, params={k: v for k, v in params.items() if v is not None})
-        except httpx.HTTPError as e:
-            raise ApiError("Sem conexão com o servidor.") from e
+        q = {k: v for k, v in params.items() if v is not None}
+        for attempt in (1, 2):  # 1 nova tentativa em falha transitoria de rede
+            try:
+                r = await self._client.get(path, params=q)
+                break
+            except httpx.HTTPError as e:
+                if attempt == 2:
+                    raise ApiError("Sem conexão com o servidor.") from e
+                await asyncio.sleep(0.8)
         if r.status_code in (400, 404):
             raise PlantNotFound(path)
         if r.status_code != 200:

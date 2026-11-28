@@ -20,6 +20,7 @@ class BioEducaApp:
         self.api = BioEducaApi()
         self.permissions = ph.PermissionHandler()
         self.url_launcher = ft.UrlLauncher()
+        self.prefs = ft.SharedPreferences()
         self.body = ft.Container(expand=True, padding=12)
         self.nav = ft.NavigationBar(
             selected_index=0,
@@ -36,9 +37,14 @@ class BioEducaApp:
         page.title = config.APP_NAME
         page.padding = 0
         page.theme = ft.Theme(color_scheme_seed=config.PRIMARY)
-        page.dark_theme = ft.Theme(color_scheme_seed=config.PRIMARY)
+        page.dark_theme = ft.Theme(color_scheme_seed=config.PRIMARY, color_scheme=ft.ColorScheme(surface=config.DARK_BG))
         page.theme_mode = ft.ThemeMode.LIGHT
-        page.services.extend([self.permissions, self.url_launcher])
+        page.services.extend([self.permissions, self.url_launcher, self.prefs])
+        try:
+            if await self.prefs.get("dark_mode"):
+                page.theme_mode = ft.ThemeMode.DARK
+        except Exception:
+            pass  # preferencia e opcional
         page.navigation_bar = self.nav
         page.add(ft.SafeArea(self.body, expand=True))
         await self.show_home()
@@ -82,6 +88,13 @@ class BioEducaApp:
     def set_dark(self, enabled: bool) -> None:
         self.page.theme_mode = ft.ThemeMode.DARK if enabled else ft.ThemeMode.LIGHT
         self.page.update()
+        self.page.run_task(self._save_dark, enabled)
+
+    async def _save_dark(self, enabled: bool) -> None:
+        try:
+            await self.prefs.set("dark_mode", enabled)
+        except Exception:
+            pass
 
     @property
     def is_dark(self) -> bool:

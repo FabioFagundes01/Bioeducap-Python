@@ -31,10 +31,10 @@ Estado: ✅ feito no código · 🔲 ação sua na Play Console / máquina
 9. 🔲 **Verificação de desenvolvedor** (identidade/D-U-N-S se organização) conforme exigido pela Play Console.
 
 ## Ficha da loja
-- 🔲 Ícone **512×512 PNG** (gere a partir de `src/assets/icon.png`; sem cantos arredondados próprios).
-- 🔲 Gráfico de recursos **1024×500**.
+- ✅ Ícone 512×512 PNG: `store/icon-512.png`
+- ✅ Gráfico de recursos 1024×500: `store/feature-graphic-1024x500.png`
 - 🔲 **≥2 capturas de tela** de celular (recomendado 4+; 16:9 ou 9:16).
-- 🔲 Título (≤30 caracteres): `BioEduca`; descrição curta (≤80) e completa (≤4000), em português, sem alegações enganosas.
+- ✅ Textos prontos em `store/LISTING.md`
 
 ## Build
 ```powershell

@@ -30,6 +30,7 @@ def thumb(url: str, size: float = 72) -> ft.Control:
         height=size,
         fit=ft.BoxFit.COVER,
         border_radius=8,
+        cache_width=int(size * 3),  # decodifica em tamanho reduzido: menos memoria
         semantics_label="Foto da planta",
         error_content=ft.Icon(ft.Icons.IMAGE_NOT_SUPPORTED, color=config.LIGHT_GRAY),
     )
