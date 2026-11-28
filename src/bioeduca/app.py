@@ -1,0 +1,88 @@
+"""Shell do app: tema, navegacao inferior e roteamento entre telas."""
+from __future__ import annotations
+
+import flet as ft
+import flet_permission_handler as ph
+
+from . import config
+from .services.api import BioEducaApi
+from .ui.configurations import ConfigurationsView
+from .ui.home import HomeView
+from .ui.plant_detail import PlantDetailView
+from .ui.plants import PlantsView
+
+
+class BioEducaApp:
+    TAB_HOME, TAB_PLANTS, TAB_SETTINGS = 0, 1, 2
+
+    def __init__(self, page: ft.Page):
+        self.page = page
+        self.api = BioEducaApi()
+        self.permissions = ph.PermissionHandler()
+        self.url_launcher = ft.UrlLauncher()
+        self.body = ft.Container(expand=True, padding=12)
+        self.nav = ft.NavigationBar(
+            selected_index=0,
+            on_change=self._on_nav,
+            destinations=[
+                ft.NavigationBarDestination(icon=ft.Icons.HOME_OUTLINED, selected_icon=ft.Icons.HOME, label="Início"),
+                ft.NavigationBarDestination(icon=ft.Icons.LOCAL_FLORIST_OUTLINED, selected_icon=ft.Icons.LOCAL_FLORIST, label="Plantas"),
+                ft.NavigationBarDestination(icon=ft.Icons.SETTINGS_OUTLINED, selected_icon=ft.Icons.SETTINGS, label="Configurações"),
+            ],
+        )
+
+    async def start(self) -> None:
+        page = self.page
+        page.title = config.APP_NAME
+        page.padding = 0
+        page.theme = ft.Theme(color_scheme_seed=config.PRIMARY)
+        page.dark_theme = ft.Theme(color_scheme_seed=config.PRIMARY)
+        page.theme_mode = ft.ThemeMode.LIGHT
+        page.services.extend([self.permissions, self.url_launcher])
+        page.navigation_bar = self.nav
+        page.add(ft.SafeArea(self.body, expand=True))
+        await self.show_home()
+
+    # --- navegacao -----------------------------------------------------
+    async def _on_nav(self, e) -> None:
+        idx = self.nav.selected_index
+        await {
+            self.TAB_HOME: self.show_home,
+            self.TAB_PLANTS: self.show_plants,
+            self.TAB_SETTINGS: self.show_settings,
+        }[idx]()
+
+    def _set(self, control: ft.Control) -> None:
+        self.body.content = control
+        self.page.update()
+
+    async def show_home(self) -> None:
+        self.nav.selected_index = self.TAB_HOME
+        self._set(HomeView(self))
+
+    async def show_plants(self) -> None:
+        self.nav.selected_index = self.TAB_PLANTS
+        self._set(PlantsView(self))
+
+    async def show_settings(self) -> None:
+        self.nav.selected_index = self.TAB_SETTINGS
+        self._set(ConfigurationsView(self))
+
+    async def show_plant(self, plant_id: str, popular_name: str = "", back=None) -> None:
+        self.nav.selected_index = self.TAB_PLANTS
+        self._set(PlantDetailView(self, plant_id, popular_name, back or self.show_plants))
+
+    # --- utilidades ----------------------------------------------------
+    async def open_url(self, url: str) -> None:
+        await self.url_launcher.launch_url(url)
+
+    def toast(self, message: str) -> None:
+        self.page.show_dialog(ft.SnackBar(ft.Text(message)))
+
+    def set_dark(self, enabled: bool) -> None:
+        self.page.theme_mode = ft.ThemeMode.DARK if enabled else ft.ThemeMode.LIGHT
+        self.page.update()
+
+    @property
+    def is_dark(self) -> bool:
+        return self.page.theme_mode == ft.ThemeMode.DARK

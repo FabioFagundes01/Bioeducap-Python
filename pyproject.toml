@@ -1,0 +1,50 @@
+[project]
+name = "bioeduca"
+version = "2.0.0"
+description = "BioEduca - guia de plantas por QR Code (Projeto BioEduca, UEPG)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "flet>=1.1.4",
+  "flet-camera>=1.1.4",
+  "flet-permission-handler>=1.1.4",
+  "httpx>=0.27",
+  "numpy",
+  "opencv-python",   # leitura do QR Code (ha wheel Android em pypi.flet.dev)
+]
+
+[dependency-groups]
+dev = ["flet-cli>=1.1.4", "flet-desktop>=1.1.4"]
+
+[tool.flet]
+org = "com.bioeduca"
+product = "BioEduca"
+company = "Projeto BioEduca"
+copyright = "Copyright (C) 2026 Projeto BioEduca"
+# Mantem o mesmo applicationId do app ja existente (com.bioeduca.projetobioeduca),
+# para que a atualizacao substitua o app antigo na Play Store.
+# Se o app antigo NUNCA foi publicado, pode trocar por outro id (e nao podera mudar depois).
+bundle_id = "com.bioeduca.projetobioeduca"
+build_number = 4        # versionCode: precisa ser MAIOR que o ultimo enviado (o app Expo usava 3)
+build_version = "2.0.0" # versionName
+
+[tool.flet.app]
+path = "src"
+
+[tool.flet.splash]
+color = "#ffffff"
+dark_color = "#292929"
+
+# Permissoes minimas: apenas CAMERA (leitura de QR). Sem microfone, localizacao ou armazenamento.
+[tool.flet.android.permission]
+"android.permission.CAMERA" = true
+"android.permission.RECORD_AUDIO" = false
+"android.permission.ACCESS_FINE_LOCATION" = false
+"android.permission.ACCESS_COARSE_LOCATION" = false
+"android.permission.READ_EXTERNAL_STORAGE" = false
+"android.permission.WRITE_EXTERNAL_STORAGE" = false
+
+# Camera nao obrigatoria: o app continua instalavel em aparelhos sem camera (entrada manual do codigo).
+[tool.flet.android.feature]
+"android.hardware.camera" = false
+"android.hardware.camera.autofocus" = false

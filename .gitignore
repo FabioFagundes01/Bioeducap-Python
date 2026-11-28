@@ -13,3 +13,12 @@ web-build/
 
 # macOS
 .DS_Store
+
+# Python / Flet
+__pycache__/
+*.pyc
+.venv/
+build/
+*.jks
+*.keystore
+keystore.properties
