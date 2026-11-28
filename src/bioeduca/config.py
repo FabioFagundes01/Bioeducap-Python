@@ -13,8 +13,8 @@ REQUEST_TIMEOUT = 30.0
 PAGE_SIZE = 10
 
 # URL publica da politica de privacidade (exigida pela Play Console).
-# Publique o arquivo PRIVACY_POLICY.md (ex.: GitHub Pages) e ajuste aqui e na Play Console.
-PRIVACY_POLICY_URL = "https://fabiofagundes01.github.io/Bioeducap/privacy-policy"
+# Publicada via GitHub Pages (pasta docs/ do repositorio).
+PRIVACY_POLICY_URL = "https://fabiofagundes01.github.io/Bioeducap-Python/privacy-policy/"
 
 # Paleta (identica ao app original).
 PRIMARY = "#539229"

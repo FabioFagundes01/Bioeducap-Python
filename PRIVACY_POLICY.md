@@ -17,7 +17,7 @@ O app solicita a permissão de **câmera** somente quando você toca em "Escanea
 Para exibir informações e fotos das plantas, o app consulta, por conexão segura (HTTPS), o servidor do projeto (`lcad.deinfo.uepg.br`) e o armazenamento de imagens do projeto (Google Cloud Storage). Nessas requisições, como em qualquer acesso à internet, o servidor pode registrar tecnicamente o endereço IP e a data/hora do acesso por razões de segurança e operação. O app não envia nenhuma informação sobre você nessas requisições além do identificador da planta consultada.
 
 ## 4. Armazenamento no aparelho
-O app guarda apenas dados temporários em memória (cache das plantas consultadas) e a preferência de tema, quando aplicável. Nada disso é compartilhado.
+O app guarda apenas dados temporários em memória (cache das plantas consultadas) e a preferência de tema escuro no aparelho. Nada disso é compartilhado.
 
 ## 5. Compartilhamento com terceiros
 Não vendemos, alugamos nem compartilhamos dados com terceiros.

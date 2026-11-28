@@ -17,7 +17,7 @@ Estado: ✅ feito no código · 🔲 ação sua na Play Console / máquina
 | `android.hardware.camera` não obrigatório | ✅ |
 
 ## Política e declarações (Play Console › Conteúdo do app)
-1. 🔲 **Política de privacidade (URL pública)**: publique `PRIVACY_POLICY.md` (ex.: GitHub Pages do repositório), preencha o e-mail de contato nele e ajuste `PRIVACY_POLICY_URL` em `src/bioeduca/config.py` e na Play Console.
+1. ✅ **Política de privacidade**: https://fabiofagundes01.github.io/Bioeducap-Python/privacy-policy/ (GitHub Pages, pasta `docs/`). Use essa URL na Play Console.
 2. 🔲 **Segurança dos dados (Data safety)** — respostas coerentes com o app:
    - Coleta ou compartilha dados do usuário? **Não**
    - Dados criptografados em trânsito? **Sim** (HTTPS)
