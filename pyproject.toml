@@ -47,4 +47,5 @@ dark_color = "#292929"
 # Camera nao obrigatoria: o app continua instalavel em aparelhos sem camera (entrada manual do codigo).
 [tool.flet.android.feature]
 "android.hardware.camera" = false
+"android.hardware.camera.any" = false
 "android.hardware.camera.autofocus" = false
