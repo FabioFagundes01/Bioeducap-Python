@@ -8,6 +8,10 @@ import sys
 from collections import Counter
 
 import httpx
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from bioeduca.services.images import rewrite_image_url  # noqa: E402
 
 API = "https://lcad.deinfo.uepg.br/bioeduca"
 
@@ -30,6 +34,7 @@ async def main() -> int:
     async with httpx.AsyncClient(timeout=30, follow_redirects=True) as c:
         async for p in all_plants(c):
             for url in p["images"]:
+                url = rewrite_image_url(url)  # mesma troca de URL que o app faz
                 r = await c.head(url)
                 status[r.status_code] += 1
                 if r.status_code != 200:

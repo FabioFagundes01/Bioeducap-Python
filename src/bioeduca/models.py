@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+from .services.images import rewrite_image_url
+
 
 @dataclass(frozen=True)
 class PlantPreview:
@@ -16,7 +18,7 @@ class PlantPreview:
             id=str(d.get("id", "")),
             popular_name=str(d.get("popular_name", "")),
             scientific_name=str(d.get("scientific_name", "")),
-            images=[str(i) for i in d.get("images") or []],
+            images=[rewrite_image_url(str(i)) for i in d.get("images") or []],
         )
 
 
