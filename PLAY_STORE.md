@@ -56,8 +56,12 @@ flet build aab
 - Subir em **Teste interno** primeiro e rodar o relatório **pre-launch** da Play Console.
 - Testar num aparelho real: permissão de câmera (aceitar/negar/“nunca perguntar”), leitura de QR, entrada manual, modo escuro, sem internet.
 
-## Se o app Expo antigo já estiver publicado
-Este app usa o mesmo `applicationId` (`com.fabiofagundes.bioeducaapp`). Para atualizá-lo é preciso **assinar com a mesma chave do app antigo** (ou, se estava em Play App Signing, usar a chave de *upload* já registrada). Se a chave foi perdida, solicite o *reset da chave de upload* na Play Console.
+## Chave de assinatura (a antiga foi perdida)
+Com o **Play App Signing** (padrão para AAB) o Google guarda a chave real do app; só a *chave de upload* é sua e pode ser redefinida:
+1. Chave nova já gerada fora do repositório: `C:\Users\Pichau\BIOEDUCA_chaves\` (`bioeduca-upload.jks`, `LEIA-ME_senhas.txt`, `upload_certificate.pem`). **Faça backup** (nuvem privada/pendrive): sem ela não há como atualizar o app depois.
+2. Play Console › app BioEduca › **Integridade do app › Assinatura de apps › Solicitar redefinição da chave de upload** → envie o `upload_certificate.pem`. A ativação leva até ~48 h.
+3. Só depois da ativação o AAB assinado com a chave nova é aceito.
+4. Se a tela mostrar que o app NÃO usa Play App Signing, a chave perdida impede atualizar este app (aí seria preciso publicar como app novo).
 
 ## Estado observado na Play Console (print de 28/11/2026)
 - O app **já existe**: Produção com rascunho **1.0.7** ("Iniciar o lançamento completo"), Teste aberto **28 (1.0.7)** e "Pausar faixa" pendente.
