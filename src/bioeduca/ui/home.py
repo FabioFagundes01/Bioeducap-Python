@@ -207,6 +207,7 @@ class HomeView(ft.Column):
                 return
             await self.app.show_plant(plant.id, plant.popular_name, back=self.app.show_home)
 
+        field.on_submit = submit
         self.app.page.show_dialog(
             ft.AlertDialog(
                 title=ft.Text("Digitar código"),

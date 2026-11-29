@@ -16,11 +16,15 @@ class ConfigurationsView(ft.Column):
         async def privacy(_):
             await app.open_url(config.PRIVACY_POLICY_URL)
 
+        switch = ft.Switch(value=app.is_dark, on_change=toggle, active_color=config.PRIMARY)
+
+        def toggle_row(_):
+            switch.value = not switch.value
+            switch.update()
+            app.set_dark(switch.value)
+
         self.controls = [
-            ft.ListTile(
-                title=ft.Text("Habilitar tema escuro"),
-                trailing=ft.Switch(value=app.is_dark, on_change=toggle, active_color=config.PRIMARY),
-            ),
+            ft.ListTile(title=ft.Text("Habilitar tema escuro"), trailing=switch, on_click=toggle_row),
             ft.ListTile(
                 leading=ft.Icon(ft.Icons.PRIVACY_TIP_OUTLINED),
                 title=ft.Text("Política de privacidade"),

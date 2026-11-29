@@ -77,13 +77,21 @@ class PlantDetailView(ft.Column):
 
         def open_zoom(url):
             async def handler(_):
-                self.app.page.show_dialog(
+                page = self.app.page
+                width = min((page.width or 360) - 32, 700)
+                height = (page.height or 640) * 0.7
+                page.show_dialog(
                     ft.AlertDialog(
-                        content=ft.InteractiveViewer(
-                            ft.Image(src=url, fit=ft.BoxFit.CONTAIN), min_scale=1, max_scale=5
+                        content=ft.Container(
+                            ft.InteractiveViewer(
+                                ft.Image(src=url, fit=ft.BoxFit.CONTAIN), min_scale=1, max_scale=5
+                            ),
+                            width=width,
+                            height=height,
                         ),
-                        actions=[ft.TextButton("Fechar", on_click=lambda _: self.app.page.pop_dialog())],
+                        actions=[ft.TextButton("Fechar", on_click=lambda _: page.pop_dialog())],
                         content_padding=0,
+                        inset_padding=16,
                     )
                 )
 

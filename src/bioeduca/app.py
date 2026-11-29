@@ -45,7 +45,9 @@ class BioEducaApp:
                 page.theme_mode = ft.ThemeMode.DARK
         except Exception:
             pass  # preferencia e opcional
+        self._apply_bg()
         page.navigation_bar = self.nav
+        page.on_view_pop = self._on_view_pop  # botao Voltar do Android / gesto de voltar
         page.add(ft.SafeArea(self.body, expand=True))
         await self.show_home()
 
@@ -75,8 +77,20 @@ class BioEducaApp:
         self._set(ConfigurationsView(self))
 
     async def show_plant(self, plant_id: str, popular_name: str = "", back=None) -> None:
-        self.nav.selected_index = self.TAB_PLANTS
-        self._set(PlantDetailView(self, plant_id, popular_name, back or self.show_plants))
+        """Abre o detalhe numa tela empilhada: o Voltar do sistema retorna a tela anterior."""
+        detail = PlantDetailView(self, plant_id, popular_name, self.pop_view)
+        self.page.views.append(
+            ft.View(route=f"/plant/{plant_id}", padding=12, controls=[ft.SafeArea(detail, expand=True)])
+        )
+        self.page.update()
+
+    async def pop_view(self) -> None:
+        if len(self.page.views) > 1:
+            self.page.views.pop()
+            self.page.update()
+
+    async def _on_view_pop(self, e) -> None:
+        await self.pop_view()
 
     # --- utilidades ----------------------------------------------------
     async def open_url(self, url: str) -> None:
@@ -85,8 +99,12 @@ class BioEducaApp:
     def toast(self, message: str) -> None:
         self.page.show_dialog(ft.SnackBar(ft.Text(message)))
 
+    def _apply_bg(self) -> None:
+        self.page.bgcolor = config.DARK_BG if self.is_dark else None
+
     def set_dark(self, enabled: bool) -> None:
         self.page.theme_mode = ft.ThemeMode.DARK if enabled else ft.ThemeMode.LIGHT
+        self._apply_bg()
         self.page.update()
         self.page.run_task(self._save_dark, enabled)
 
