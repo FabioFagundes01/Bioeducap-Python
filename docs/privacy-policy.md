@@ -8,7 +8,7 @@ permalink: /privacy-policy/
 
 **Última atualização:** 28 de novembro de 2026
 
-O aplicativo **BioEduca** (pacote `com.bioeduca.projetobioeduca`) é um guia educativo de plantas do Projeto BioEduca (UEPG). Esta política explica quais dados o app acessa e como são tratados.
+O aplicativo **BioEduca** (pacote `com.fabiofagundes.bioeducaapp`) é um guia educativo de plantas do Projeto BioEduca (UEPG). Esta política explica quais dados o app acessa e como são tratados.
 
 ## 1. Dados que coletamos
 **Nenhum dado pessoal.** O BioEduca:

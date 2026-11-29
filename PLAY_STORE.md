@@ -57,11 +57,11 @@ flet build aab
 - Testar num aparelho real: permissão de câmera (aceitar/negar/“nunca perguntar”), leitura de QR, entrada manual, modo escuro, sem internet.
 
 ## Se o app Expo antigo já estiver publicado
-Este app usa o mesmo `applicationId` (`com.bioeduca.projetobioeduca`). Para atualizá-lo é preciso **assinar com a mesma chave do app antigo** (ou, se estava em Play App Signing, usar a chave de *upload* já registrada). Se a chave foi perdida, solicite o *reset da chave de upload* na Play Console.
+Este app usa o mesmo `applicationId` (`com.fabiofagundes.bioeducaapp`). Para atualizá-lo é preciso **assinar com a mesma chave do app antigo** (ou, se estava em Play App Signing, usar a chave de *upload* já registrada). Se a chave foi perdida, solicite o *reset da chave de upload* na Play Console.
 
 ## Estado observado na Play Console (print de 28/11/2026)
 - O app **já existe**: Produção com rascunho **1.0.7** ("Iniciar o lançamento completo"), Teste aberto **28 (1.0.7)** e "Pausar faixa" pendente.
 - **Não envie as 3 mudanças pendentes** se quiser publicar a versão nova: elas lançariam o app Expo 1.0.7 (target API antigo).
   Em vez disso, crie uma **nova versão** em Produção (ou Teste) com o AAB novo (versionCode 30) e remova/atualize o rascunho 1.0.7.
-- Confirme em *Painel › Detalhes do app* que o **ID do pacote** é `com.bioeduca.projetobioeduca`. Se for outro, ajuste `bundle_id` em `pyproject.toml` (o AAB com ID diferente é rejeitado).
+- Confirme em *Painel › Detalhes do app* que o **ID do pacote** é `com.fabiofagundes.bioeducaapp`. Se for outro, ajuste `bundle_id` em `pyproject.toml` (o AAB com ID diferente é rejeitado).
 - O AAB precisa ser assinado com a **mesma chave de upload** do app atual (ou peça reset da chave de upload em *Integridade do app › Assinatura de apps*).
