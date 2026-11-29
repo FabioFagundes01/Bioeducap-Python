@@ -47,6 +47,7 @@ class BioEducaApp:
             pass  # preferencia e opcional
         self._apply_bg()
         page.navigation_bar = self.nav
+        page.on_resize = self._on_resize  # rotacao da tela
         page.on_view_pop = self._on_view_pop  # botao Voltar do Android / gesto de voltar
         page.add(ft.SafeArea(self.body, expand=True))
         await self.show_home()
@@ -88,6 +89,11 @@ class BioEducaApp:
         if len(self.page.views) > 1:
             self.page.views.pop()
             self.page.update()
+
+    def _on_resize(self, e) -> None:
+        view = self.body.content
+        if isinstance(view, HomeView):
+            view.on_resize()
 
     async def _on_view_pop(self, e) -> None:
         await self.pop_view()

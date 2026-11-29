@@ -26,10 +26,18 @@ class HomeView(ft.Column):
 
     # --- tela inicial --------------------------------------------------
     def _render_idle(self) -> None:
+        # Layout adaptavel: em paisagem/telas baixas o logo encolhe e a coluna rola,
+        # entao o botao de escanear nunca fica escondido atras da barra inferior.
+        page = getattr(self.app, "page", None)
+        avail = ((getattr(page, "height", None) or 800) - 150)  # barra inferior + margens
+        fixed = 30 + 56 + 48 + 40  # titulo + botao + botao de texto + espacos
+        logo_h = max(110, min(260, (avail - fixed) * 0.6))
+        gap = max(12, avail - fixed - logo_h)
+        self.scroll = ft.ScrollMode.AUTO
         self.controls = [
             ft.Text("BioEduca", size=30, weight=ft.FontWeight.BOLD, text_align=ft.TextAlign.CENTER),
-            ft.Image(src="logo.png", height=260, fit=ft.BoxFit.CONTAIN, semantics_label="Logotipo BioEduca"),
-            ft.Container(expand=True),
+            ft.Image(src="logo.png", height=logo_h, fit=ft.BoxFit.CONTAIN, semantics_label="Logotipo BioEduca"),
+            ft.Container(height=gap),
             ft.FilledButton(
                 "Escanear código QR",
                 icon=ft.Icons.QR_CODE,
@@ -65,6 +73,7 @@ class HomeView(ft.Column):
             return
 
         self._camera = fc.Camera(expand=True, content=self._camera_overlay())
+        self.scroll = None
         self.controls = [
             ft.Container(self._camera, expand=True, border_radius=12, clip_behavior=ft.ClipBehavior.HARD_EDGE)
         ]
@@ -154,6 +163,12 @@ class HomeView(ft.Column):
             return
         await self._stop_scan()
         await self.app.show_plant(plant.id, plant.popular_name, back=self.app.show_home)
+
+    def on_resize(self) -> None:
+        """Chamado pelo app quando a tela muda de tamanho/orientacao (so reflui a tela inicial)."""
+        if not self._scanning and self._camera is None:
+            self._render_idle()
+            self.update()
 
     async def _stop_scan(self) -> None:
         self._scanning = False
