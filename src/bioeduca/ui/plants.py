@@ -31,15 +31,24 @@ class PlantsView(ft.Column):
         self._banner = ft.Container(visible=False)
         self._sheet_refresh = None
         self._debounce: asyncio.Task | None = None
+        # botao "x" compacto: so aparece quando ha texto (um IconButton padrao de 48px deixava a barra alta)
+        self._clear_x = ft.IconButton(
+            ft.Icons.CLOSE, icon_size=18, width=32, height=32, padding=0,
+            tooltip="Limpar busca", on_click=self._clear_search, visible=bool(self.filters.query),
+        )
         self._search = ft.TextField(
             hint_text="Buscar plantas",
             prefix_icon=ft.Icons.SEARCH,
             value=self.filters.query,
-            dense=True,
-            border_radius=24,
+            height=44,
+            text_size=15,
+            text_vertical_align=ft.VerticalAlignment.CENTER,  # texto alinhado ao centro da lupa
+            content_padding=ft.Padding.symmetric(horizontal=8, vertical=0),
+            border_radius=22,
+            border_width=1,
             on_change=self._on_search,
             on_submit=lambda e: None,
-            suffix=ft.IconButton(ft.Icons.CLOSE, icon_size=18, tooltip="Limpar busca", on_click=self._clear_search),
+            suffix=self._clear_x,
         )
         self._filter_btn = ft.IconButton(ft.Icons.TUNE, tooltip="Filtros", on_click=self._open_filters)
         self._clear_btn = ft.TextButton("Limpar", on_click=self._clear_all, visible=False)
@@ -153,6 +162,11 @@ class PlantsView(ft.Column):
     # --- busca ---------------------------------------------------------
     def _on_search(self, e) -> None:
         self.filters.query = self._search.value or ""
+        self._clear_x.visible = bool(self.filters.query)
+        try:
+            self._clear_x.update()
+        except Exception:
+            pass  # ainda nao esta na tela
         if self._debounce:
             self._debounce.cancel()
         self._debounce = self.app.page.run_task(self._debounced_render)
@@ -177,6 +191,7 @@ class PlantsView(ft.Column):
         self._render()
 
     def _safe_field_update(self) -> None:
+        self._clear_x.visible = bool(self.filters.query)
         try:
             self._search.update()
         except Exception:

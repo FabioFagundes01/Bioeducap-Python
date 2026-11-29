@@ -286,7 +286,10 @@ async def test_real_fotos_hospedadas_abrem():
             ok = 0
             for p in page.data:
                 for u in p.images:
-                    r = await c.get(u)
+                    try:
+                        r = await c.get(u)
+                    except httpx.TimeoutException:
+                        pytest.skip("rede instavel (timeout) - teste de rede ignorado")
                     if r.status_code == 200:
                         assert r.headers["content-type"].startswith("image/") and len(r.content) > 5000
                         ok += 1
