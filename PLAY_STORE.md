@@ -9,7 +9,7 @@ Estado: ✅ feito no código · 🔲 ação sua na Play Console / máquina
 | **Target API 35+** (36 a partir de ago/2026) | ✅ vem do template Flutter atual do Flet. 🔲 Confirme após o build (ver "Verificar") |
 | **64 bits** (arm64-v8a, x86_64) | ✅ build padrão do Flet |
 | **Páginas de 16 KB** (Android 15+, obrigatório p/ target 35+) | 🔲 Confirme com `zipalign -c -P 16 4 app.aab`/Play Console "pre-launch"; mantenha Flet atualizado |
-| `versionCode` maior que o anterior (Expo usava 3) | ✅ `build_number = 4` |
+| `versionCode` maior que o já enviado (Console mostra **28**, versão 1.0.7) | ✅ `build_number = 30` — confira o maior em Teste do app/Painel; se houver mais alto, ajuste em `pyproject.toml` |
 | Assinatura com **Play App Signing** + upload key | 🔲 gerar keystore (abaixo) |
 | Tráfego só **HTTPS** | ✅ app recusa URL `http://` |
 | Permissões mínimas (só `CAMERA`, sem áudio/localização/storage) | ✅ `pyproject.toml` |
@@ -58,3 +58,10 @@ flet build aab
 
 ## Se o app Expo antigo já estiver publicado
 Este app usa o mesmo `applicationId` (`com.bioeduca.projetobioeduca`). Para atualizá-lo é preciso **assinar com a mesma chave do app antigo** (ou, se estava em Play App Signing, usar a chave de *upload* já registrada). Se a chave foi perdida, solicite o *reset da chave de upload* na Play Console.
+
+## Estado observado na Play Console (print de 28/11/2026)
+- O app **já existe**: Produção com rascunho **1.0.7** ("Iniciar o lançamento completo"), Teste aberto **28 (1.0.7)** e "Pausar faixa" pendente.
+- **Não envie as 3 mudanças pendentes** se quiser publicar a versão nova: elas lançariam o app Expo 1.0.7 (target API antigo).
+  Em vez disso, crie uma **nova versão** em Produção (ou Teste) com o AAB novo (versionCode 30) e remova/atualize o rascunho 1.0.7.
+- Confirme em *Painel › Detalhes do app* que o **ID do pacote** é `com.bioeduca.projetobioeduca`. Se for outro, ajuste `bundle_id` em `pyproject.toml` (o AAB com ID diferente é rejeitado).
+- O AAB precisa ser assinado com a **mesma chave de upload** do app atual (ou peça reset da chave de upload em *Integridade do app › Assinatura de apps*).

@@ -25,7 +25,7 @@ copyright = "Copyright (C) 2026 Projeto BioEduca"
 # para que a atualizacao substitua o app antigo na Play Store.
 # Se o app antigo NUNCA foi publicado, pode trocar por outro id (e nao podera mudar depois).
 bundle_id = "com.bioeduca.projetobioeduca"
-build_number = 4        # versionCode: precisa ser MAIOR que o ultimo enviado (o app Expo usava 3)
+build_number = 30       # versionCode: a Play ja tem 28 (print do Console, 28/11/2026); precisa ser MAIOR que o maior ja enviado em QUALQUER faixa
 build_version = "2.0.0" # versionName
 
 [tool.flet.app]
