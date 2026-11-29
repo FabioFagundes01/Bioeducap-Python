@@ -3,7 +3,8 @@
 Guia de plantas por QR Code do Projeto BioEduca (UEPG), reescrito em **Python + [Flet](https://flet.dev)**.
 
 - Início: leitura do QR Code da planta (ou digitação do código)
-- Plantas: lista paginada, detalhe com fotos (zoom) e informações em seções expansíveis
+- Plantas: lista com **busca** e **filtros** (origem, bioma, grupo ecológico, família, floração/frutificação), detalhe com fotos (zoom) e informações em seções expansíveis
+- **Uso offline**: plantas e fotos ficam salvas no aparelho (Configurações › Uso offline: baixar todas as fotos, "usar apenas dados salvos", apagar dados)
 - Configurações: tema escuro, política de privacidade
 - API: `https://lcad.deinfo.uepg.br/bioeduca` (somente HTTPS; variável `BIOEDUCA_API_URL` para trocar)
 

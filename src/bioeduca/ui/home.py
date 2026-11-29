@@ -150,7 +150,7 @@ class HomeView(ft.Column):
             return  # QR de outra origem: ignora e continua escaneando
         self._busy = True
         try:
-            plant = await self.app.api.get_plant(code)
+            plant = await self.app.catalog.get_or_fetch(code)
         except PlantNotFound:
             self.app.toast("Planta não encontrada para este código.")
             await asyncio.sleep(1.5)
@@ -213,7 +213,7 @@ class HomeView(ft.Column):
                 return
             self.app.page.pop_dialog()
             try:
-                plant = await self.app.api.get_plant(code)
+                plant = await self.app.catalog.get_or_fetch(code)
             except PlantNotFound:
                 self.app.toast("Planta não encontrada para este código.")
                 return

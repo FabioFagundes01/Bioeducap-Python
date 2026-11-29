@@ -4,7 +4,7 @@ import flet as ft
 
 from .. import config
 from ..services.api import ApiError, PlantNotFound
-from .common import empty, loading
+from .common import CachedImage, empty, loading, unavailable
 
 
 class PlantDetailView(ft.Column):
@@ -24,8 +24,7 @@ class PlantDetailView(ft.Column):
 
     async def _load(self) -> None:
         try:
-            plant = await self.app.api.get_plant(self.plant_id)
-            infos = await self.app.api.list_informations()
+            plant = await self.app.catalog.get_or_fetch(self.plant_id)
         except PlantNotFound:
             self.controls = [self._top_bar(), empty(f"Não foi possível encontrar a planta {self.popular_name}")]
             self.update()
@@ -35,8 +34,7 @@ class PlantDetailView(ft.Column):
             self.update()
             return
 
-        descriptions = {i.field_name: i.description for i in infos}
-        order = {i.field_name: i.order for i in infos}
+        descriptions, order = self.app.catalog.descriptions, self.app.catalog.order
         sections = sorted(plant.additional_informations.items(), key=lambda kv: order.get(kv[0], 0))
 
         tiles = [
@@ -80,12 +78,13 @@ class PlantDetailView(ft.Column):
                 page = self.app.page
                 width = min((page.width or 360) - 32, 700)
                 height = (page.height or 640) * 0.7
+                data = await self.app.images.get(url)  # ja esta em cache: abre na hora
+                image = (ft.Image(src=data, fit=ft.BoxFit.CONTAIN) if data
+                         else unavailable())
                 page.show_dialog(
                     ft.AlertDialog(
                         content=ft.Container(
-                            ft.InteractiveViewer(
-                                ft.Image(src=url, fit=ft.BoxFit.CONTAIN), min_scale=1, max_scale=5
-                            ),
+                            ft.InteractiveViewer(image, min_scale=1, max_scale=5),
                             width=width,
                             height=height,
                         ),
@@ -99,15 +98,9 @@ class PlantDetailView(ft.Column):
 
         return ft.Row(
             [
-                ft.Container(
-                    ft.Image(
-                        src=u,
-                        height=250,
-                        fit=ft.BoxFit.CONTAIN,
-                        semantics_label="Foto da planta (toque para ampliar)",
-                        error_content=ft.Icon(ft.Icons.IMAGE_NOT_SUPPORTED, color=config.LIGHT_GRAY),
-                    ),
-                    on_click=open_zoom(u),
+                CachedImage(
+                    self.app, u, height=250, fit=ft.BoxFit.CONTAIN,
+                    label="Foto da planta (toque para ampliar)", on_click=open_zoom(u),
                 )
                 for u in images
             ],

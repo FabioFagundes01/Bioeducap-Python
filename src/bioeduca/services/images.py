@@ -34,6 +34,20 @@ def slug_name(file_name: str) -> str:
     return f"{stem}.jpg"
 
 
+def resolve_image(plant_id: str, value: str) -> str:
+    """Converte o que a API devolve em URL utilizavel.
+
+    - /plants/preview e /plants/:id devolvem URLs completas do bucket antigo (trocamos o host);
+    - GET /plants devolve so o NOME do arquivo ("IndivÃ­duo adulto.jpg").
+    """
+    if value.startswith(("http://", "https://")):
+        return rewrite_image_url(value)
+    base = config.IMAGE_BASE_URL
+    if not base or not plant_id:
+        return value
+    return f"{base}/{plant_id}/{slug_name(value)}"
+
+
 def rewrite_image_url(url: str) -> str:
     base = config.IMAGE_BASE_URL
     m = _GCS_RE.search(url)

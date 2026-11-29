@@ -6,7 +6,7 @@ permalink: /privacy-policy/
 
 # Política de Privacidade — BioEduca
 
-**Última atualização:** 28 de novembro de 2026
+**Última atualização:** 29 de novembro de 2026
 
 O aplicativo **BioEduca** (pacote `com.fabiofagundes.bioeducaapp`) é um guia educativo de plantas do Projeto BioEduca (UEPG). Esta política explica quais dados o app acessa e como são tratados.
 
@@ -23,7 +23,7 @@ O app solicita a permissão de **câmera** somente quando você toca em "Escanea
 Para exibir informações e fotos das plantas, o app consulta, por conexão segura (HTTPS), o servidor do projeto (`lcad.deinfo.uepg.br`) e o armazenamento de imagens do projeto (Google Cloud Storage). Nessas requisições, como em qualquer acesso à internet, o servidor pode registrar tecnicamente o endereço IP e a data/hora do acesso por razões de segurança e operação. O app não envia nenhuma informação sobre você nessas requisições além do identificador da planta consultada.
 
 ## 4. Armazenamento no aparelho
-O app guarda apenas dados temporários em memória (cache das plantas consultadas) e a preferência de tema escuro no aparelho. Nada disso é compartilhado.
+Para funcionar sem internet, o app guarda **no próprio aparelho** uma cópia das informações das plantas e das fotos que você visualiza ou baixa, além das suas preferências (tema escuro e "usar apenas dados salvos"). Esses dados ficam somente no seu aparelho, não são enviados a ninguém e podem ser apagados a qualquer momento em **Configurações › Apagar dados salvos** ou ao desinstalar o app.
 
 ## 5. Compartilhamento com terceiros
 Não vendemos, alugamos nem compartilhamos dados com terceiros.

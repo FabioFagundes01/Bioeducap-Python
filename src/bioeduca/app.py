@@ -6,6 +6,9 @@ import flet_permission_handler as ph
 
 from . import config
 from .services.api import BioEducaApi
+from .services.catalog import Catalog
+from .services.filters import Filters
+from .services.image_cache import ImageCache
 from .ui.configurations import ConfigurationsView
 from .ui.home import HomeView
 from .ui.plant_detail import PlantDetailView
@@ -18,6 +21,10 @@ class BioEducaApp:
     def __init__(self, page: ft.Page):
         self.page = page
         self.api = BioEducaApi()
+        self.catalog = Catalog(self.api)
+        self.images = ImageCache()
+        self.plant_filters = Filters()  # busca/filtros sobrevivem a trocar de aba
+        self.offline_only = False
         self.permissions = ph.PermissionHandler()
         self.url_launcher = ft.UrlLauncher()
         self.prefs = ft.SharedPreferences()
@@ -51,6 +58,35 @@ class BioEducaApp:
         page.on_view_pop = self._on_view_pop  # botao Voltar do Android / gesto de voltar
         page.add(ft.SafeArea(self.body, expand=True))
         await self.show_home()
+        page.run_task(self._bootstrap)  # carrega dados salvos e sincroniza sem travar a abertura
+
+    async def _bootstrap(self) -> None:
+        try:
+            self.set_offline_only(bool(await self.prefs.get("offline_only")), persist=False)
+        except Exception:
+            pass
+        self.catalog.load_cached()  # dados salvos: a lista abre mesmo sem internet
+        await self.refresh_catalog()
+
+    async def refresh_catalog(self) -> bool:
+        if self.offline_only:
+            return False
+        return await self.catalog.refresh()
+
+    def set_offline_only(self, value: bool, persist: bool = True) -> None:
+        self.offline_only = value
+        self.api.offline_only = value
+        self.images.offline_only = value
+        if persist:
+            self.page.run_task(self._save_pref, "offline_only", value)
+        if not value:
+            self.page.run_task(self.refresh_catalog)
+
+    async def _save_pref(self, key: str, value) -> None:
+        try:
+            await self.prefs.set(key, value)
+        except Exception:
+            pass
 
     # --- navegacao -----------------------------------------------------
     async def _on_nav(self, e) -> None:

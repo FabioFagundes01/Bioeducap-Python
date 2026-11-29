@@ -208,7 +208,13 @@ def test_qr_imagem_grande_e_reduzida():
 
 # ---------------- telas ----------------
 def make_app():
-    return SimpleNamespace(is_dark=False, set_dark=lambda v: None, open_url=None, api=None,
+    from bioeduca.services.catalog import Catalog
+    from bioeduca.services.filters import Filters
+    from bioeduca.services.image_cache import ImageCache
+    api = BioEducaApi()
+    return SimpleNamespace(is_dark=False, set_dark=lambda v: None, open_url=None, api=api,
+                           catalog=Catalog(api), images=ImageCache(), plant_filters=Filters(),
+                           offline_only=False, set_offline_only=lambda v: None,
                            permissions=None, toast=lambda m: None, page=None)
 
 
@@ -225,9 +231,10 @@ def test_telas_constroem():
     pv = PlantsView(app)
     assert isinstance(pv._card(PlantPreview("1", "A", "B", ["https://x/y.jpg"])), ft.Control)
     assert isinstance(pv._card(PlantPreview("1", "A", "B", [])), ft.Control)  # sem foto
+    common.CachedImage(app, "https://x/a.jpg", width=80, height=80)
     PlantDetailView(app, "id", "N", None)._carousel([])
     PlantDetailView(app, "id", "N", None)._carousel(["https://x/a.jpg"])
-    common.empty("x"); common.loading(); common.thumb("u")
+    common.empty("x"); common.loading(); common.unavailable(); common.unavailable(80)
 
 
 # ---------------- servidor real (rede) ----------------

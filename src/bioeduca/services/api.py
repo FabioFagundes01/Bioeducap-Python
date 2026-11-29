@@ -8,6 +8,8 @@ from urllib.parse import quote
 import httpx
 
 from ..config import API_BASE_URL, PAGE_SIZE, REQUEST_TIMEOUT
+
+FULL_PAGE_SIZE = 20  # o servidor aceita no maximo 20 por pagina em GET /plants
 from ..models import Plant, PlantInformation, PlantPage, PlantPreview
 
 # O QR Code so deve conter o id da planta; validamos antes de montar a URL
@@ -34,11 +36,14 @@ class BioEducaApi:
         )
         self._plants: dict[str, Plant] = {}
         self._informations: list[PlantInformation] | None = None
+        self.offline_only = False  # "usar apenas dados salvos": nenhuma requisicao de rede
 
     async def aclose(self) -> None:
         await self._client.aclose()
 
     async def _get(self, path: str, **params) -> dict:
+        if self.offline_only:
+            raise ApiError("Modo offline ativado: usando apenas dados salvos.")
         q = {k: v for k, v in params.items() if v is not None}
         for attempt in (1, 2):  # 1 nova tentativa em falha transitoria de rede
             try:
@@ -64,6 +69,28 @@ class BioEducaApi:
             has_more=bool(d.get("hasMore")),
             last_key=d.get("lastKey"),
         )
+
+    async def list_all_plants(self) -> list[Plant]:
+        """Todas as plantas COMPLETAS (GET /plants, paginado) - base do catalogo offline."""
+        plants: list[Plant] = []
+        seen: set[str] = set()
+        last_key: str | None = None
+        for _ in range(200):  # trava de seguranca contra paginacao infinita
+            d = await self._get("/plants", perPage=FULL_PAGE_SIZE, lastKey=last_key)
+            for item in d.get("data", []):
+                p = Plant.from_json(item)
+                if p.id and p.id not in seen:
+                    seen.add(p.id)
+                    plants.append(p)
+            if not d.get("hasMore") or not d.get("lastKey") or d.get("lastKey") == last_key:
+                break
+            last_key = d["lastKey"]
+        return plants
+
+    async def list_informations_fresh(self) -> list[PlantInformation]:
+        """Descricoes dos campos, sempre da rede (o catalogo grava no disco)."""
+        self._informations = None
+        return await self.list_informations()
 
     async def get_plant(self, plant_id: str) -> Plant:
         if not is_valid_plant_id(plant_id):
