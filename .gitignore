@@ -22,3 +22,4 @@ build/
 *.jks
 *.keystore
 keystore.properties
+*.egg-info/

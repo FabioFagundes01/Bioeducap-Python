@@ -10,7 +10,7 @@ Guia de plantas por QR Code do Projeto BioEduca (UEPG), reescrito em **Python + 
 
 ## Desenvolvimento
 ```powershell
-pip install flet flet-camera flet-permission-handler httpx numpy opencv-python flet-desktop
+pip install flet flet-camera flet-permission-handler httpx numpy opencv-python flet-desktop pytest pytest-asyncio
 flet run            # abre o app no desktop (src/main.py)
 ```
 ## Publicação
